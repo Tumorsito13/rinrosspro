@@ -280,10 +280,23 @@ AFRAME.registerComponent('grabbable', {
         this._proForward = new THREE.Vector3(0, 0, -1).applyQuaternion(handQuat).normalize();
     AFRAME.scenes[0].components.rapier.world.removeImpulseJoint(this.joint, true);
     this.parent = null;
-    setTimeout(() => {
-      this.body.rigidBody.setTranslation({x: .5, y: 1.5, z: 0});
-      document.dispatchEvent(new CustomEvent('ring-reset'));
-    }, 5000);
+    const spawn = this.el.getAttribute('position');
+        const rotation = this.el.getAttribute('rotation');
+        clearTimeout(this._arcadeRespawnTimer);
+        // Cada aro vuelve a su propia casilla. La velocidad del lanzamiento queda intacta.
+        this._arcadeRespawnTimer = setTimeout(() => {
+            if (this.grabbed || !this.body?.rigidBody) return;
+            const rb = this.body.rigidBody;
+            rb.setLinvel({ x: 0, y: 0, z: 0 }, true);
+            rb.setAngvel({ x: 0, y: 0, z: 0 }, true);
+            rb.setTranslation({ x: spawn.x, y: spawn.y, z: spawn.z }, true);
+            const quat = new THREE.Quaternion().setFromEuler(new THREE.Euler(
+                THREE.MathUtils.degToRad(rotation.x),
+                THREE.MathUtils.degToRad(rotation.y),
+                THREE.MathUtils.degToRad(rotation.z), 'YXZ'));
+            rb.setRotation({ x: quat.x, y: quat.y, z: quat.z, w: quat.w }, true);
+            document.dispatchEvent(new CustomEvent('ring-reset', { detail: { ringId: this.el.id } }));
+        }, 2800);
   },
 
   applyVelocity: function () {
