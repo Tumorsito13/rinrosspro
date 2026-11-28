@@ -1,0 +1,20 @@
+/* Ring Toss VR PRO V3: panel de intensidad. Mantiene el estilo neón del kit V2. */
+.arcade-v3-controls {
+  margin: 0 0 24px;
+  padding: 15px 17px;
+  border: 1px solid rgba(98, 244, 222, .33);
+  border-radius: 16px;
+  background: linear-gradient(125deg, rgba(4, 38, 57, .87), rgba(32, 19, 71, .82));
+  box-shadow: inset 0 1px 0 rgba(203, 255, 251, .1), 0 8px 35px rgba(0,0,0,.12);
+}
+.arcade-v3-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;
+  color:#c5d7f9;font-size:11px;font-weight:850;letter-spacing:.13em;}
+.arcade-v3-heading strong{color:#60ffe6;letter-spacing:.12em;font-size:12px}
+.arcade-v3-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.arcade-v3-presets button{appearance:none;cursor:pointer;border:1px solid rgba(167,185,255,.26);
+  border-radius:10px;background:rgba(10,18,45,.87);color:#d6eaff;font-size:12px;font-weight:900;
+  padding:11px 6px;letter-spacing:.08em;transition:background .16s,border-color .16s,transform .16s}
+.arcade-v3-presets button:hover,.arcade-v3-presets button:focus-visible{transform:translateY(-1px);border-color:#7cefff;outline:none}
+.arcade-v3-presets button.is-selected{background:linear-gradient(110deg,#65f4db,#90c6ff);color:#081a31;border-color:#88ffe5;box-shadow:0 0 18px rgba(88,245,218,.24)}
+.arcade-v3-controls p{margin:9px 0 0!important;color:#9ebad3!important;font-size:11px!important;line-height:1.55!important}
+@media(max-width:420px){.arcade-v3-presets button{font-size:10px;padding:9px 4px}}
