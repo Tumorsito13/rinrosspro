@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- RING TOSS VR PRO V3 -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
   <script src="lib/simple-sun-sky.js"></script>
   <script src="lib/controls.js"></script>
-  <script src="rapier.js?v=pro2" type="module"></script>
+  <script src="rapier.js?v=pro3" type="module"></script>
   <script src="components.js"></script>
-  <title>Ring Toss VR PRO V2 | Arcade Challenge</title>
+  <title>Ring Toss VR PRO V3 | Endless Arcade</title>
 <link rel="stylesheet" href="arcade-pro.css?v=2">
-<script src="arcade-pro.js?v=2" defer></script>
+<link rel="stylesheet" href="arcade-v3.css?v=3">
+<script src="arcade-pro.js?v=3" defer></script>
+<script src="arcade-v3.js?v=3" defer></script>
 </head>
 <body>
 
@@ -19,10 +22,19 @@
   <section class="arcade-shell">
     <div class="arcade-left">
       <div class="arcade-brand"><span class="arcade-brand-mark" aria-hidden="true">◎</span><span>ARCADE EXPERIENCE / META QUEST 3S</span></div>
-      <div class="arcade-kicker">V2.0 — Lanzamientos continuos</div>
+      <div class="arcade-kicker">V3.0 — Aros ilimitados</div>
       <h1 id="arcade-title" class="arcade-title"><span>RING</span><span>TOSS <em>VR</em><small>PRO</small></span></h1>
-      <p id="arcade-description" class="arcade-subtitle">El escenario es tuyo. Apunta a los postes iluminados, supera tres rondas y consigue el récord. Ahora tienes <strong>12 aros disponibles</strong> con reposición automática.</p>
-      <div class="arcade-pills"><span>◉ 12 AROS</span><span>◈ 3 RONDAS</span><span>◷ CONTRARRELOJ</span><span>★ RÉCORD</span></div>
+      <p id="arcade-description" class="arcade-subtitle">El escenario es tuyo. Apunta a los postes iluminados, supera tres rondas y consigue el récord. Juega sin quedarte sin aros: <strong>12 espacios que se recargan continuamente</strong>.</p>
+      <div class="arcade-pills"><span>◉ AROS ILIMITADOS</span><span>◈ 3 RONDAS</span><span>◷ CONTRARRELOJ</span><span>★ RÉCORD</span></div>
+      <div class="arcade-v3-controls" aria-label="Ajustar lanzamiento">
+        <div class="arcade-v3-heading"><span>CONTROL DE LANZAMIENTO</span><strong id="v3-mode-label">SUAVE</strong></div>
+        <div class="arcade-v3-presets" role="group" aria-label="Fuerza de lanzamiento">
+          <button type="button" data-v3-strength="0.78" class="is-selected">SUAVE</button>
+          <button type="button" data-v3-strength="1.00">NORMAL</button>
+          <button type="button" data-v3-strength="1.22">FUERTE</button>
+        </div>
+        <p>Selecciona una fuerza ANTES de entrar a VR. Puedes cambiarla después de las pruebas.</p>
+      </div>
       <button type="button" id="arcade-start" class="arcade-button"><span>COMENZAR PARTIDA</span><b aria-hidden="true">↗</b></button>
       <p class="arcade-foot">EN LAPTOP: P = simular acierto · R = reiniciar<br>EN QUEST: entra a VR, toma un aro y suéltalo con el control.</p>
     </div>
@@ -156,7 +168,7 @@
   rapier-body="shape: cuboid; type: fixed" material="color: #1b2051; metalness: .35; roughness: .40"></a-box>
 <a-box position="0 .87 -.66" width="2.04" height=".045" depth="1.34" material="color: #49ead9; emissive: #39d7d0; emissiveIntensity: .64"></a-box>
 <a-box position="0 .88 -.66" width="1.96" height=".017" depth="1.23" material="color: #101c47; metalness: .5"></a-box>
-<a-text value="RING DEPOT / 12 AROS" align="center" width="2.5" color="#bbffef" position="0 1.39 -.95" material="shader: flat"></a-text>
+<a-text value="RING DEPOT / AROS ILIMITADOS" align="center" width="2.5" color="#bbffef" position="0 1.39 -.95" material="shader: flat"></a-text>
 <a-box position="-1.01 .64 -.66" width=".045" height=".50" depth="1.32" material="color: #b287ff; emissive: #7051ba; emissiveIntensity: .5"></a-box>
 <a-box position="1.01 .64 -.66" width=".045" height=".50" depth="1.32" material="color: #b287ff; emissive: #7051ba; emissiveIntensity: .5"></a-box>
 <a-torus id="arcade-ring-01" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
@@ -215,7 +227,7 @@
   <a-plane width="3.00" height=".65" color="#0b1432" opacity=".94" material="shader: flat; side: double"></a-plane>
   <a-plane width="2.96" height=".026" color="#68fce8" position="0 .30 .012" material="shader: flat"></a-plane>
   <a-text id="arcade-vr-main" value="RING TOSS VR PRO" align="center" width="2.95" color="#81ffe8" position="0 .13 .020"></a-text>
-  <a-text id="arcade-vr-sub" value="12 AROS | 3 RONDAS" align="center" width="2.75" color="#f8f9ff" position="0 -.16 .020"></a-text>
+  <a-text id="arcade-vr-sub" value="AROS INFINITOS | 3 RONDAS" align="center" width="2.75" color="#f8f9ff" position="0 -.16 .020"></a-text>
   <a-plane id="arcade-vr-action" class="vr-button" width="1.62" height=".36" color="#66f9da" position="0 -.59 .06" visible="false" material="shader: flat">
     <a-text id="arcade-vr-action-label" value="OTRA PARTIDA" width="2.00" color="#05142b" align="center" position="0 0 .02"></a-text>
   </a-plane>
