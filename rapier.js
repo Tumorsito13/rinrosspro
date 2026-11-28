@@ -326,10 +326,10 @@ AFRAME.registerComponent('grabbable', {
     hand.clampLength(0, 3.4); // Limita lecturas erráticas del seguimiento VR.
     const forward = (this._proForward || new THREE.Vector3(0, 0, -1)).clone().normalize();
     const scale = Math.max(0.55, Math.min(1.3, Number(window.RING_TOSS_PRO_V3_STRENGTH) || 0.78));
-    // Menos empuje por defecto, más dependencia del movimiento real de la mano.
-    const velocity = hand.multiplyScalar(0.87).addScaledVector(forward, 0.90);
-    velocity.y += 0.58;
-    velocity.clampLength(0, 3.9).multiplyScalar(scale);
+    // V4: un poco más de alcance, manteniendo sensación natural.
+    const velocity = hand.multiplyScalar(0.94).addScaledVector(forward, 1.12);
+    velocity.y += 0.54;
+    velocity.clampLength(0, 4.65).multiplyScalar(scale);
     const rb = this.body && this.body.rigidBody;
     if (rb) {
       rb.setLinvel({ x: velocity.x, y: velocity.y, z: velocity.z }, true);
