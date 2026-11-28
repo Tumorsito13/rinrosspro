@@ -6,24 +6,43 @@
   <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
   <script src="lib/simple-sun-sky.js"></script>
   <script src="lib/controls.js"></script>
-  <script src="rapier.js?v=pro1" type="module"></script>
+  <script src="rapier.js?v=pro2" type="module"></script>
   <script src="components.js"></script>
-  <title>Ring Toss VR PRO · Arcade Challenge</title>
-<link rel="stylesheet" href="arcade-pro.css">
-<script src="arcade-pro.js" defer></script>
+  <title>Ring Toss VR PRO V2 | Arcade Challenge</title>
+<link rel="stylesheet" href="arcade-pro.css?v=2">
+<script src="arcade-pro.js?v=2" defer></script>
 </head>
 <body>
 
-<div id="arcade-overlay" role="dialog" aria-labelledby="arcade-title">
+
+<div id="arcade-overlay" role="dialog" aria-labelledby="arcade-title" aria-describedby="arcade-description">
   <section class="arcade-shell">
-    <div class="arcade-kicker">Meta Quest 3S · Proyecto VR</div>
-    <h1 id="arcade-title">RING TOSS <em>PRO</em></h1>
-    <p id="arcade-description" class="arcade-subtitle">Tres niveles, tres desafios y una sola mision: encestar los aros en los postes iluminados. En tu Quest, entra en VR para comenzar.</p>
-    <div class="arcade-pills"><span>🎯 3 niveles</span><span>⏱️ Contrarreloj</span><span>🏆 Record personal</span></div>
-    <button type="button" id="arcade-start" class="arcade-button">COMENZAR JUEGO</button>
-    <p class="arcade-foot">En la laptop: tecla P = simular acierto · tecla R = reiniciar<br>En los Quest: usa los controles para lanzar aros</p>
+    <div class="arcade-left">
+      <div class="arcade-brand"><span class="arcade-brand-mark" aria-hidden="true">◎</span><span>ARCADE EXPERIENCE / META QUEST 3S</span></div>
+      <div class="arcade-kicker">V2.0 — Lanzamientos continuos</div>
+      <h1 id="arcade-title" class="arcade-title"><span>RING</span><span>TOSS <em>VR</em><small>PRO</small></span></h1>
+      <p id="arcade-description" class="arcade-subtitle">El escenario es tuyo. Apunta a los postes iluminados, supera tres rondas y consigue el récord. Ahora tienes <strong>12 aros disponibles</strong> con reposición automática.</p>
+      <div class="arcade-pills"><span>◉ 12 AROS</span><span>◈ 3 RONDAS</span><span>◷ CONTRARRELOJ</span><span>★ RÉCORD</span></div>
+      <button type="button" id="arcade-start" class="arcade-button"><span>COMENZAR PARTIDA</span><b aria-hidden="true">↗</b></button>
+      <p class="arcade-foot">EN LAPTOP: P = simular acierto · R = reiniciar<br>EN QUEST: entra a VR, toma un aro y suéltalo con el control.</p>
+    </div>
+    <div class="arcade-right" aria-hidden="true">
+      <div class="arcade-visual">
+        <div class="arcade-orbit"></div><div class="arcade-orbit orbit-2"></div>
+        <div class="arcade-preview-plate"></div>
+        <div class="arcade-peg"></div><div class="arcade-peg"></div><div class="arcade-peg"></div><div class="arcade-peg"></div>
+        <div class="arcade-ring-art"></div><div class="arcade-ring-art ring-2"></div><div class="arcade-ring-art ring-3"></div>
+        <div class="arcade-spark spark-a"></div><div class="arcade-spark spark-b"></div><div class="arcade-spark spark-c"></div>
+      </div>
+      <div class="arcade-progress-note">
+        <div class="arcade-note-head"><span>RUTA DEL CAMPEÓN</span><span>01 / 03</span></div>
+        <div class="arcade-level-track"><i></i><i></i><i></i></div>
+        <div class="arcade-note-footer"><span>FERIA CLÁSICA</span><span>NEON CHALLENGE</span><span>GRAN FINAL</span></div>
+      </div>
+    </div>
   </section>
 </div>
+
 <div id="arcade-mini-hud" class="is-hidden" aria-live="polite"></div>
 <div id="arcade-toast" role="status"></div>
 
@@ -36,10 +55,46 @@
     </a-assets>
 
     <!-- Environment -->
-    <a-simple-sun-sky sun-position="0 1 1"></a-simple-sun-sky>
+
+<!-- RING TOSS VR PRO V2: ambientacion sin archivos adicionales -->
+<a-sky color="#060d25"></a-sky>
+<a-entity light="type: ambient; color: #96b6ff; intensity: .26"></a-entity>
+<a-entity light="type: point; color: #59ffe0; intensity: .75; distance: 7" position="-2 3 -2"></a-entity>
+<a-entity light="type: point; color: #b27bff; intensity: .65; distance: 7" position="2 3 -3"></a-entity>
+<a-cylinder position="-2.0 1.48 -3.53" radius=".075" height="2.9" material="color: #72fdec; emissive: #39d8da; emissiveIntensity: .9"></a-cylinder>
+<a-cylinder position="2.0 1.48 -3.53" radius=".075" height="2.9" material="color: #c28cff; emissive: #a772e5; emissiveIntensity: .9"></a-cylinder>
+<a-box position="0 2.94 -3.53" width="4.15" height=".13" depth=".17" material="color: #7d80ff; emissive: #6169f1; emissiveIntensity: .7"></a-box>
+<a-box position="0 3.25 -3.57" width="3.15" height=".49" depth=".06" material="color: #0c1435; roughness: .4"></a-box>
+<a-text value="RING TOSS  /  VR PRO" position="0 3.25 -3.51" align="center" width="5.9" color="#87ffee" material="shader: flat"></a-text>
+<a-torus position="0 2.1 -3.73" radius="1.52" radius-tubular=".024" segments-radial="48" rotation="0 0 0" material="color: #8a79fc; emissive: #725cf9; emissiveIntensity: .65; side: double"></a-torus>
+<a-torus position="0 2.1 -3.76" radius="1.33" radius-tubular=".013" segments-radial="48" material="color: #55fce2; emissive: #43d9dc; emissiveIntensity: .56; side: double"></a-torus>
+<a-box position="-1.66 .038 -2.7" width=".055" height=".02" depth="3.9" material="color: #61e4de; emissive: #38aaaa; emissiveIntensity: .7"></a-box>
+<a-box position="1.66 .038 -2.7" width=".055" height=".02" depth="3.9" material="color: #b284ff; emissive: #825cc6; emissiveIntensity: .7"></a-box>
+<a-text value="1 / CLASICA" color="#62fce1" width="1.9" position="-1.45 .9 -1.97" rotation="-15 0 0"></a-text>
+<a-text value="2 / NEON" color="#b999ff" width="1.75" position="-1.45 1.4 -2.46" rotation="-15 0 0"></a-text>
+<a-text value="3 / FINAL" color="#ffdb91" width="1.75" position="-1.45 1.89 -2.96" rotation="-15 0 0"></a-text>
+<a-entity id="arcade-lamp-1" geometry="primitive: sphere; radius: .09" material="color: #6afbe3; emissive: #6afbe3; emissiveIntensity: .8" position="-1.75 2.7 -2.0"></a-entity>
+<a-entity id="arcade-lamp-2" geometry="primitive: sphere; radius: .09" material="color: #2b345b; emissive: #aa88ff; emissiveIntensity: .8" position="0 2.7 -2.0"></a-entity>
+<a-entity id="arcade-lamp-3" geometry="primitive: sphere; radius: .09" material="color: #2b345b; emissive: #ffd585; emissiveIntensity: .8" position="1.75 2.7 -2.0"></a-entity>
+<a-box position="-1.25 .019 -2.7" width=".008" height=".006" depth="3.9" material="color: #223867; opacity: .70; transparent: true"></a-box>
+<a-box position="-0.75 .019 -2.7" width=".008" height=".006" depth="3.9" material="color: #223867; opacity: .70; transparent: true"></a-box>
+<a-box position="-0.25 .019 -2.7" width=".008" height=".006" depth="3.9" material="color: #223867; opacity: .70; transparent: true"></a-box>
+<a-box position="0.25 .019 -2.7" width=".008" height=".006" depth="3.9" material="color: #223867; opacity: .70; transparent: true"></a-box>
+<a-box position="0.75 .019 -2.7" width=".008" height=".006" depth="3.9" material="color: #223867; opacity: .70; transparent: true"></a-box>
+<a-box position="1.25 .019 -2.7" width=".008" height=".006" depth="3.9" material="color: #223867; opacity: .70; transparent: true"></a-box>
+<a-box position="0 .019 -0.85" width="3.35" height=".006" depth=".008" material="color: #253d6e; opacity: .70; transparent: true"></a-box>
+<a-box position="0 .019 -1.35" width="3.35" height=".006" depth=".008" material="color: #253d6e; opacity: .70; transparent: true"></a-box>
+<a-box position="0 .019 -1.85" width="3.35" height=".006" depth=".008" material="color: #253d6e; opacity: .70; transparent: true"></a-box>
+<a-box position="0 .019 -2.35" width="3.35" height=".006" depth=".008" material="color: #253d6e; opacity: .70; transparent: true"></a-box>
+<a-box position="0 .019 -2.85" width="3.35" height=".006" depth=".008" material="color: #253d6e; opacity: .70; transparent: true"></a-box>
+<a-box position="0 .019 -3.35" width="3.35" height=".006" depth=".008" material="color: #253d6e; opacity: .70; transparent: true"></a-box>
+<a-box position="0 .019 -3.85" width="3.35" height=".006" depth=".008" material="color: #253d6e; opacity: .70; transparent: true"></a-box>
+<a-box position="0 .019 -4.35" width="3.35" height=".006" depth=".008" material="color: #253d6e; opacity: .70; transparent: true"></a-box>
+
+    
     <a-entity light="type: ambient; color: #BBB; intensity: .5"></a-entity>
     <a-entity light="type: directional; color: #FFF; intensity: 1; castShadow: true; shadowBias: -.001; shadowCameraBottom: -16; shadowCameraLeft: -24; shadowCameraRight: 24; shadowCameraTop: 16" position="0 50 50"></a-entity>
-    <a-plane rapier-body="shape: cuboid; type: fixed" pbr="path: park_dirt; repeat: 32" width="100" height="100" rotation="-90 0 0"></a-plane>
+    <a-plane rapier-body="shape: cuboid; type: fixed" material="color: #121a37; roughness: .92" width="100" height="100" rotation="-90 0 0"></a-plane>
     <a-gltf-model src="res/models/circus_tent.glb" position="-20 0 -40" rotation="0 225 0" scale=".01 .01 .01"></a-gltf-model>
     <a-gltf-model src="res/models/circus_tent.glb" position="20 0 -40" rotation="0 135 0" scale=".01 .01 .01"></a-gltf-model>
 
@@ -95,12 +150,53 @@
     <a-entity id="peg15Left"  mixin="pegCollider" position=".7 1.25 -3"></a-entity>
     <a-entity id="peg15Right" mixin="pegCollider" position=".9 1.25 -3"></a-entity>
 
-    <!-- Ring Table -->
-    <a-box rapier-body="shape: cuboid; type: fixed" position="1 0.5 0" pbr="path: plywood; repeat: 4"></a-box>
-    <a-torus rapier-body="shape: trimesh; type: dynamic" color="#43A367" radius=".1" radius-tubular="0.01" segments-radial="9" segments-tubular="8" position="1 1.5 0" rotation="90 0 0" grabbable></a-torus>
-    <!-- <a-torus rapier-body="shape: trimesh; type: dynamic" color="#43A367" radius=".1" radius-tubular="0.01" segments-radial="9" segments-tubular="8" position="-.8 2.5 -2" rotation="90 0 0" grabbable></a-torus> -->
+    
+<!-- RING TOSS VR PRO V2: dispensador de doce aros independientes -->
+<a-box id="arcade-station" position="0 .44 -.66" width="2.00" height=".82" depth="1.30"
+  rapier-body="shape: cuboid; type: fixed" material="color: #1b2051; metalness: .35; roughness: .40"></a-box>
+<a-box position="0 .87 -.66" width="2.04" height=".045" depth="1.34" material="color: #49ead9; emissive: #39d7d0; emissiveIntensity: .64"></a-box>
+<a-box position="0 .88 -.66" width="1.96" height=".017" depth="1.23" material="color: #101c47; metalness: .5"></a-box>
+<a-text value="RING DEPOT / 12 AROS" align="center" width="2.5" color="#bbffef" position="0 1.39 -.95" material="shader: flat"></a-text>
+<a-box position="-1.01 .64 -.66" width=".045" height=".50" depth="1.32" material="color: #b287ff; emissive: #7051ba; emissiveIntensity: .5"></a-box>
+<a-box position="1.01 .64 -.66" width=".045" height=".50" depth="1.32" material="color: #b287ff; emissive: #7051ba; emissiveIntensity: .5"></a-box>
+<a-torus id="arcade-ring-01" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="-0.66 1.09 -0.30" rotation="90 0 0" material="color: #66fbe1; metalness: .55; roughness: .28; emissive: #66fbe1; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
+<a-torus id="arcade-ring-02" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="-0.22 1.09 -0.30" rotation="90 0 0" material="color: #bba0ff; metalness: .55; roughness: .28; emissive: #bba0ff; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
+<a-torus id="arcade-ring-03" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="0.22 1.09 -0.30" rotation="90 0 0" material="color: #ffd68a; metalness: .55; roughness: .28; emissive: #ffd68a; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
+<a-torus id="arcade-ring-04" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="0.66 1.09 -0.30" rotation="90 0 0" material="color: #f58fdc; metalness: .55; roughness: .28; emissive: #f58fdc; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
+<a-torus id="arcade-ring-05" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="-0.66 1.09 -0.66" rotation="90 0 0" material="color: #73b9ff; metalness: .55; roughness: .28; emissive: #73b9ff; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
+<a-torus id="arcade-ring-06" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="-0.22 1.09 -0.66" rotation="90 0 0" material="color: #a6fcaa; metalness: .55; roughness: .28; emissive: #a6fcaa; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
+<a-torus id="arcade-ring-07" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="0.22 1.09 -0.66" rotation="90 0 0" material="color: #bba0ff; metalness: .55; roughness: .28; emissive: #bba0ff; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
+<a-torus id="arcade-ring-08" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="0.66 1.09 -0.66" rotation="90 0 0" material="color: #ffd68a; metalness: .55; roughness: .28; emissive: #ffd68a; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
+<a-torus id="arcade-ring-09" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="-0.66 1.09 -1.02" rotation="90 0 0" material="color: #66fbe1; metalness: .55; roughness: .28; emissive: #66fbe1; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
+<a-torus id="arcade-ring-10" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="-0.22 1.09 -1.02" rotation="90 0 0" material="color: #ff9d96; metalness: .55; roughness: .28; emissive: #ff9d96; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
+<a-torus id="arcade-ring-11" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="0.22 1.09 -1.02" rotation="90 0 0" material="color: #9cb2ff; metalness: .55; roughness: .28; emissive: #9cb2ff; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
+<a-torus id="arcade-ring-12" class="arcade-ring" radius=".102" radius-tubular=".015" segments-radial="12" segments-tubular="12"
+  position="0.66 1.09 -1.02" rotation="90 0 0" material="color: #66fbe1; metalness: .55; roughness: .28; emissive: #66fbe1; emissiveIntensity: .13"
+  rapier-body="shape: trimesh; type: dynamic" grabbable></a-torus>
 
-    <!-- Controllers + Colliders -->
+<!-- Controllers + Colliders -->
     <a-entity id="leftHand" oculus-touch-controls="hand: left" vive-controls="hand: left" vive-focus-controls="hand: left" windows-motion-controls="hand: left"></a-entity>
     <a-entity id="rightHand" oculus-touch-controls="hand: right" vive-controls="hand: right" vive-focus-controls="hand: right" windows-motion-controls="hand: right"></a-entity>
     <a-sphere id="leftCollider" material="opacity: 0" grab="listenFor: collision" rapier-body="shape: ball; isTrigger: true; type: kinematicPosition" radius="0.05" tracked-controls="hand: left; space: targetRaySpace"></a-sphere>
@@ -113,15 +209,19 @@
     <!-- Score -->
     <a-text id="score" value="Score: 0" position="0 3 -3" score visible="false"></a-text>
   
-<!-- HUD arcade en realidad virtual -->
-<a-entity id="arcade-hud" position="0 2.38 -1.65" visible="false">
-  <a-plane width="2.65" height="0.55" color="#08142a" opacity="0.92" material="shader: flat; side: double"></a-plane>
-  <a-text id="arcade-vr-main" value="RING TOSS PRO" align="center" width="2.5" color="#41e8c8" position="0 0.11 0.015"></a-text>
-  <a-text id="arcade-vr-sub" value="LISTO" align="center" width="2.45" color="#f5fbff" position="0 -0.13 0.015"></a-text>
-  <a-plane id="arcade-vr-action" class="vr-button" width="1.35" height="0.3" color="#20bfa6" position="0 -0.5 0" visible="false" material="shader: flat">
-    <a-text id="arcade-vr-action-label" value="VOLVER A JUGAR" width="1.75" color="#08142a" align="center" position="0 0 0.03"></a-text>
+
+<!-- Ring Toss VR PRO V2: panel de juego dentro del visor -->
+<a-entity id="arcade-hud" position="0 2.39 -1.90" visible="false">
+  <a-plane width="3.00" height=".65" color="#0b1432" opacity=".94" material="shader: flat; side: double"></a-plane>
+  <a-plane width="2.96" height=".026" color="#68fce8" position="0 .30 .012" material="shader: flat"></a-plane>
+  <a-text id="arcade-vr-main" value="RING TOSS VR PRO" align="center" width="2.95" color="#81ffe8" position="0 .13 .020"></a-text>
+  <a-text id="arcade-vr-sub" value="12 AROS | 3 RONDAS" align="center" width="2.75" color="#f8f9ff" position="0 -.16 .020"></a-text>
+  <a-plane id="arcade-vr-action" class="vr-button" width="1.62" height=".36" color="#66f9da" position="0 -.59 .06" visible="false" material="shader: flat">
+    <a-text id="arcade-vr-action-label" value="OTRA PARTIDA" width="2.00" color="#05142b" align="center" position="0 0 .02"></a-text>
   </a-plane>
 </a-entity>
+
+
 
 </a-scene>
 </body>
