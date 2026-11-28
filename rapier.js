@@ -283,6 +283,8 @@ AFRAME.registerComponent('grabbable', {
   release: function () {
     this.grabbed = false;
     this.released = true;
+    this._arcadeLastReleaseAt = performance.now();
+    this._arcadeHasBeenThrown = true;
         const handQuat = this.parent ? this.parent.getWorldQuaternion(new THREE.Quaternion()) : new THREE.Quaternion();
         this._proForward = new THREE.Vector3(0, 0, -1).applyQuaternion(handQuat).normalize();
     AFRAME.scenes[0].components.rapier.world.removeImpulseJoint(this.joint, true);
@@ -308,6 +310,10 @@ AFRAME.registerComponent('grabbable', {
           ring.el.object3D.position.copy(home);
           ring.el.object3D.quaternion.copy(q);
           ring.released = false;
+          ring._arcadeRespawnTimer = null;
+          ring._arcadeHasBeenThrown = false;
+          ring._arcadeLastReleaseAt = 0;
+          ring._arcadeV32Candidate = null;
           document.dispatchEvent(new CustomEvent('ring-reset', { detail: { ringId: ring.el.id } }));
         };
         this._arcadeRespawnTimer = setTimeout(recycle, 1250);
@@ -368,7 +374,7 @@ AFRAME.registerComponent('score-increaser', {
   tick: function (time, timeDelta) {
     if (this.leftHit && this.rightHit && !this.gotPoints) {
       this.gotPoints = true;
-      document.dispatchEvent(new CustomEvent('arcade-peg-scored', { detail: { peg: this.data.peg } }));
+      document.dispatchEvent(new CustomEvent('arcade-legacy-score-disabled', { detail: { peg: this.data.peg } }));
       document.querySelector('#scored').components.sound.playSound();
       document.addEventListener('ring-reset', () => {
         this.gotPoints = false;
