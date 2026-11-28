@@ -1,0 +1,26 @@
+/* RING TOSS VR PRO V5 — Neon Colosseum presentation, independent of physics. */
+:root {--v5-cyan:#54f7e7;--v5-purple:#b49bff;--v5-amber:#ffc773;--v5-dark:#070d22}
+#arcade-overlay {background:radial-gradient(ellipse at 72% 5%,rgba(93,36,167,.42),transparent 44%),radial-gradient(ellipse at 18% 80%,rgba(21,154,162,.31),transparent 42%),linear-gradient(130deg,#040816,#0c0c2a 65%,#171438)!important}
+#arcade-overlay::after {content:"";pointer-events:none;position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent 0 73px,rgba(93,245,238,.035) 74px 75px),repeating-linear-gradient(90deg,transparent 0 75px,rgba(93,245,238,.035) 76px 77px);mask-image:linear-gradient(transparent 15%,#000 100%)}
+.arcade-shell {position:relative;isolation:isolate;box-shadow:0 30px 95px rgba(0,0,0,.53),0 0 0 1px rgba(90,255,228,.38),inset 0 1px rgba(255,255,255,.09);background:linear-gradient(128deg,rgba(6,16,37,.96),rgba(18,14,44,.92))!important;overflow:hidden}
+.arcade-shell::before {content:"";position:absolute;pointer-events:none;inset:-50%;z-index:-1;background:conic-gradient(from 130deg,transparent,rgba(68,237,225,.09),transparent,rgba(176,124,255,.1),transparent);animation:v5-rotate 18s linear infinite}
+@keyframes v5-rotate {to{transform:rotate(360deg)}}
+.arcade-kicker {color:#94fff1!important;font-weight:900;letter-spacing:.20em;text-shadow:0 0 20px rgba(73,250,226,.4)}
+.arcade-title {filter:drop-shadow(0 14px 40px rgba(0,0,0,.32))}
+.arcade-title span:first-child {color:#eefaff!important}
+.arcade-title em {background:linear-gradient(120deg,#4cfde2 0%,#96c6ff 43%,#ffc773 100%)!important;color:#59f3e5!important;filter:drop-shadow(0 0 13px rgba(83,243,227,.27))}
+.arcade-subtitle {color:#c2d5f0!important;max-width:540px}
+.arcade-button {background:linear-gradient(115deg,#50f9e5,#8eb9ff 62%,#ffbf76)!important;color:#071224!important;border:0!important;box-shadow:0 14px 46px rgba(57,241,216,.22),inset 0 1px 0 rgba(255,255,255,.48);transition:transform .16s,filter .16s,box-shadow .16s}
+.arcade-button:hover,.arcade-button:focus-visible {transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 21px 55px rgba(57,241,216,.38)}
+.arcade-visual {background:radial-gradient(circle at 54% 34%,rgba(101,73,167,.32),transparent 46%),linear-gradient(155deg,#0b2145,#11122c 65%,#160d29)!important;box-shadow:inset 0 0 0 1px rgba(129,241,242,.2),0 28px 65px rgba(0,0,0,.45)}
+.arcade-orbit {border-color:rgba(96,255,231,.55)!important;filter:drop-shadow(0 0 13px rgba(58,243,232,.22))}
+.arcade-note-head {color:#9be7e4!important}
+.arcade-level-track i {background:linear-gradient(90deg,#59ffe6,#8a94ff,#ffcb79)!important}
+.arcade-v3-controls {border-color:rgba(125,231,244,.31)!important;background:linear-gradient(126deg,rgba(8,25,49,.92),rgba(26,20,63,.88))!important}
+.v5-audio-btn {margin:12px 0 0;min-height:38px;width:100%;cursor:pointer;display:block;background:rgba(13,28,58,.84);color:#c2fff6;border:1px solid rgba(93,248,231,.35);border-radius:9px;font:800 12px system-ui;letter-spacing:.09em;transition:background .12s}
+.v5-audio-btn:hover,.v5-audio-btn:focus-visible {background:rgba(29,63,85,.88);outline:2px solid rgba(95,248,231,.25)}
+#arcade-mini-hud .arcade-hud-strip {background:linear-gradient(110deg,rgba(8,16,40,.96),rgba(27,18,57,.96))!important;border:1px solid rgba(77,244,230,.29);box-shadow:0 8px 35px rgba(0,0,0,.45)}
+#arcade-mini-hud .arcade-hud-meter span {background:linear-gradient(90deg,#64ffdf,#ad8bff,#ffd179)!important;box-shadow:0 0 14px rgba(105,255,233,.5)}
+#arcade-toast {background:linear-gradient(120deg,rgba(11,32,56,.95),rgba(25,17,57,.96))!important;border:1px solid rgba(102,255,237,.3)!important;color:#f0fff9!important;box-shadow:0 16px 42px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion: reduce) {.arcade-shell::before {animation:none}.arcade-button {transition:none}}
+@media (max-width:780px) { .arcade-shell::before{opacity:.6} }
