@@ -1,4 +1,4 @@
-/* Ring Toss VR PRO V5 — Neon Coliseum
+/* Ring Toss VR PRO V5.1 — Neon Coliseum
  * New elements: actual 3D meshes, accurate hoop scoring, auto-respawn, original synthesized soundtrack.
  * Designed as a drop-in layer on the user's working V3.2/V4 school fork.
  */
@@ -196,63 +196,99 @@
     setTimeout(()=>{geometry.dispose();material.dispose();},950);
   }
 
+  // V5.1: a real audio file, started by a user gesture, instead of an oscillator loop.
+  // HTMLAudio keeps playing while the headset is in WebXR on supported browsers.
   class OriginalMusic {
-    constructor() { this.ctx=null;this.timer=null;this.step=0;this.nextTime=0;this.muted=false;this.master=null; }
-    async start() {
-      const AudioCtx=window.AudioContext||window.webkitAudioContext;
-      if(!AudioCtx)return;
-      if(!this.ctx) {
-        this.ctx=new AudioCtx();this.master=this.ctx.createGain();this.master.gain.value=this.muted?0:.075;this.master.connect(this.ctx.destination);
+    constructor() {
+      this.player = new Audio('ringtoss-theme-v51.wav?v=51');
+      this.player.loop = true;
+      this.player.preload = 'auto';
+      this.player.volume = .68;
+      this.muted = false;
+      this.ctx = null;
+      this.master = null;
+      this.running = false;
+      this.playError = '';
+      this.startRequests = 0;
+      this.player.addEventListener('playing', () => {
+        this.running = true; this.playError = '';
+        window.RING_TOSS_V51_STATUS.audio = 'sonando';
+        const b = $('v51-audio-test'); if (b) b.textContent = '♪ AUDIO FUNCIONANDO';
+      });
+      this.player.addEventListener('pause', () => {
+        this.running = false;
+        window.RING_TOSS_V51_STATUS.audio = 'pausado';
+      });
+      this.player.addEventListener('error', () => {
+        this.running = false;
+        this.playError = 'No se pudo cargar ringtoss-theme-v51.wav';
+        window.RING_TOSS_V51_STATUS.audio = 'archivo-no-encontrado';
+        const b = $('v51-audio-test'); if(b) b.textContent = 'ERROR: ARCHIVO DE MUSICA';
+      });
+    }
+    start() {
+      this.startRequests++;
+      if (this.muted) return Promise.resolve(false);
+      this.player.muted = false;
+      this.player.volume = .68;
+      if (this.player.paused) {
+        let attempt;
+        try { attempt = this.player.play(); }
+        catch (err) { this.playError = String(err); return Promise.resolve(false); }
+        if (attempt && typeof attempt.then === 'function') {
+          return attempt.then(() => {
+            this.running = true;
+            window.RING_TOSS_V51_STATUS.audio = 'sonando';
+            return true;
+          }).catch(err => {
+            this.playError = String(err);
+            window.RING_TOSS_V51_STATUS.audio = 'bloqueado-por-navegador';
+            const b = $('v51-audio-test'); if(b) b.textContent = '▶ TOCAR PARA ACTIVAR';
+            return false;
+          });
+        }
       }
-      try { await this.ctx.resume(); }catch(_){ }
-      if(this.timer)return;
-      this.nextTime=this.ctx.currentTime+.04;
-      this.timer=setInterval(()=>this.schedule(),110);
-      this.schedule();
-    }
-    tone(freq,time,length,type='triangle',volume=.10) {
-      const c=this.ctx;if(!c)return;
-      const osc=c.createOscillator(),gain=c.createGain();
-      osc.type=type;osc.frequency.setValueAtTime(freq,time);
-      gain.gain.setValueAtTime(.0001,time);
-      gain.gain.exponentialRampToValueAtTime(volume,time+.014);
-      gain.gain.exponentialRampToValueAtTime(.0001,time+length);
-      osc.connect(gain).connect(this.master);osc.start(time);osc.stop(time+length+.015);
-    }
-    schedule() {
-      if(!this.ctx)return;
-      const c=this.ctx, stepDur=60/124/2;
-      const bass=[110,110,146.83,146.83,98,98,130.81,130.81];
-      const notes=[440,554.37,659.25,739.99,659.25,554.37,493.88,369.99];
-      while(this.nextTime<c.currentTime+.28) {
-        const beat=this.step;
-        if(beat%2===0) this.tone(bass[Math.floor(beat/4)%8],this.nextTime,.20,'sawtooth',.12);
-        if(beat%4===2) this.tone(48,this.nextTime,.07,'sine',.16);
-        if(beat%8===0) this.tone(65,this.nextTime,.16,'sine',.20);
-        if(beat%2===1) this.tone(notes[Math.floor(beat/2)%8],this.nextTime,.13,'triangle',.085);
-        this.nextTime+=stepDur;this.step++;
-      }
-    }
-    score() {
-      if(!this.ctx)return;
-      const t=this.ctx.currentTime+.02;
-      this.tone(740,t,.11,'sine',.19);this.tone(988,t+.10,.22,'triangle',.13);
+      return Promise.resolve(true);
     }
     toggle() {
-      this.muted=!this.muted;
-      if(this.master)this.master.gain.setTargetAtTime(this.muted?0:.075,this.ctx.currentTime,.09);
-      const button=$('v5-audio-toggle');if(button)button.textContent=this.muted?'MÚSICA: OFF':'MÚSICA: ON';
+      this.muted = !this.muted;
+      if (this.muted) this.player.pause();
+      else this.start();
+      const b = $('v5-audio-toggle');
+      if(b) b.textContent = this.muted ? 'MÚSICA: OFF' : 'MÚSICA: ON';
+      window.RING_TOSS_V51_STATUS.audio = this.muted ? 'silenciado' : 'activando';
     }
+    // Keep the original score feedback as a small visual burst; no dependency on AudioContext.
+    score() { /* scoring visuals are handled by spawnBurst */ }
+    schedule() { /* WAV loops natively; WebXR does not need browser timers */ }
   }
+  window.RING_TOSS_V51_STATUS = {version:'5.1', audio:'pendiente', score:0, shots:0, pegCount:0, lastPeg:0};
   music=new OriginalMusic();
   window.RING_TOSS_V5_MUSIC=music;
   function installMusic() {
     stopOriginalMusic();
     const startButton=$('arcade-start');
-    startButton?.addEventListener('click',()=>music.start());
-    scene.addEventListener('enter-vr',()=>{stopOriginalMusic();music.start();});
+    // Audio must be unlocked from a real user gesture. The Enter VR control is
+    // also watched because players may enter straight into VR without pressing START.
+    startButton?.addEventListener('pointerdown', () => music.start());
+    startButton?.addEventListener('click', () => music.start());
+    scene.addEventListener('enter-vr', () => { stopOriginalMusic(); music.start(); });
+    document.addEventListener('pointerdown', evt => {
+      if (evt.target.closest?.('.a-enter-vr-button')) music.start();
+    }, true);
+    for (const id of ['leftHand','rightHand']) {
+      $(id)?.addEventListener('triggerdown', () => { if (!music.running && !music.muted) music.start(); });
+    }
+    const controls = document.querySelector('.arcade-v3-controls');
+    if (controls && !$('v51-audio-test')) {
+      const test = document.createElement('button');
+      test.type = 'button'; test.className = 'v5-audio-btn'; test.id = 'v51-audio-test';
+      test.textContent = '▶ PROBAR MÚSICA';
+      test.addEventListener('pointerdown', () => music.start());
+      test.addEventListener('click', () => music.start());
+      controls.appendChild(test);
+    }
     // Music is created in-browser from original oscillator patterns, no external soundtrack.
-    const controls=document.querySelector('.arcade-v3-controls');
     if(controls && !$('v5-audio-toggle')) {
       const b=document.createElement('button');b.id='v5-audio-toggle';b.className='v5-audio-btn';b.type='button';
       b.textContent='MÚSICA: ON';b.addEventListener('click',()=>{if(!music.ctx)music.start();music.toggle();});
@@ -292,14 +328,30 @@
         if(shot&&g._arcadeHasBeenThrown) {
           let s=ringStates.get(el);
           if(!s){s=core.createState();ringStates.set(el,s);}
-          const p=rb.translation(),v=rb.linvel(),rot=rb.rotation();
-          q.set(rot.x,rot.y,rot.z,rot.w);
+          const p=rb.translation(),v=rb.linvel();
+          // The torus is rotated 90 degrees in A-Frame. Rapier's body
+          // quaternion can omit that baked-in mesh rotation, falsely claiming
+          // every flat ring is vertical. Read the VISUAL world quaternion.
+          el.object3D.getWorldQuaternion(q);
           const upDot=axis.clone().applyQuaternion(q).dot(new THREE.Vector3(0,1,0));
-          const pegId=core.observe(s,{shot,now,position:p,upDot,vy:v.y,thrown:true,grabbed:false},pegLayout);
+          // Query the ACTUAL peg positions, not only the intended layout.
+          // This matters because the physics component may initialize after the DOM.
+          const realPegs = pegLayout.map(plan => {
+            const pegEl = $('peg'+plan.id);
+            const pegBody = pegEl?.components?.['rapier-body']?.rigidBody;
+            const position = pegBody ? pegBody.translation() :
+              pegEl ? pegEl.object3D.getWorldPosition(new THREE.Vector3()) : plan;
+            return {id: plan.id, x: position.x, y: position.y, z: position.z,
+              topY: position.y + .25};
+          });
+          window.RING_TOSS_V51_STATUS.pegCount = realPegs.length;
+          const pegId=core.observe(s,{shot,now,position:p,upDot,vy:v.y,thrown:true,grabbed:false},realPegs);
           if(pegId) {
             g._arcadeV32ScoredAt=shot;
             document.dispatchEvent(new CustomEvent('arcade-peg-scored',{detail:{peg:pegId,ringId:el.id,source:'thread-through-v5'}}));
             window.RING_TOSS_V5_STATUS.realScores++;
+            window.RING_TOSS_V51_STATUS.score++;
+            window.RING_TOSS_V51_STATUS.lastPeg=pegId;
           }
         }
         // Recover rings knocked off the tray, even if they were NEVER grabbed.
@@ -332,10 +384,10 @@
     makeArchitecture();
     installMusic();
     scene.setAttribute('arcade-v5-system','');
-    document.querySelector('.arcade-kicker')?.replaceChildren(document.createTextNode('V5.0  /  NEON COLOSSEUM'));
+    document.querySelector('.arcade-kicker')?.replaceChildren(document.createTextNode('V5.1  /  NEON COLOSSEUM'));
     const hint=$('arcade-description');
     if(hint) hint.innerHTML='Una arena 3D, tres rondas y aros infinitos. <strong>Solo los encestes verdaderos suman puntos.</strong> ¡Conquista el Coliseo Neón!';
-    window.RING_TOSS_V5_INFO={version:'5.0',physics:'preserved',score:'vertical-thread',arena:'3D modeled',music:'original generated'};
+    window.RING_TOSS_V5_INFO={version:'5.1',physics:'preserved',score:'peg-top-crossing',arena:'3D modeled',music:'original WAV'};
   }
   // Defer script is executed after HTML parse, and before scene loaded.
   init();
