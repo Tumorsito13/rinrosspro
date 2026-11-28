@@ -316,7 +316,7 @@ AFRAME.registerComponent('grabbable', {
           ring._arcadeV32Candidate = null;
           document.dispatchEvent(new CustomEvent('ring-reset', { detail: { ringId: ring.el.id } }));
         };
-        this._arcadeRespawnTimer = setTimeout(recycle, 1250);
+        this._arcadeRespawnTimer = setTimeout(recycle, 2300);
   },
 
   applyVelocity: function () {
