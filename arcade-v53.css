@@ -1,0 +1,36 @@
+/* Ring Toss VR PRO V5.3 — capa visual del overlay/menú */
+:root {
+  --v53-a: #66ffe6;
+  --v53-b: #c095ff;
+  --v53-c: #ffd77d;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(102,255,230,.12), transparent 20%),
+    radial-gradient(circle at 84% 12%, rgba(192,149,255,.12), transparent 22%),
+    radial-gradient(circle at 50% 88%, rgba(255,215,125,.09), transparent 18%);
+  mix-blend-mode: screen;
+}
+.arcade-shell {
+  box-shadow: 0 25px 80px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.04);
+  background:
+    linear-gradient(145deg, rgba(8,14,34,.93), rgba(16,18,46,.92)),
+    radial-gradient(circle at 18% 10%, rgba(102,255,230,.06), transparent 22%),
+    radial-gradient(circle at 90% 0%, rgba(192,149,255,.08), transparent 18%);
+}
+.arcade-title { letter-spacing: .06em; }
+.arcade-title em { filter: drop-shadow(0 0 18px rgba(102,255,230,.45)); }
+.arcade-brand, .arcade-kicker { text-shadow: 0 0 18px rgba(102,255,230,.20); }
+.arcade-visual { box-shadow: 0 34px 100px rgba(0,0,0,.44), inset 0 0 0 1px rgba(105,255,233,.16); }
+.arcade-button {
+  background: linear-gradient(135deg, #66ffe6, #8dc5ff 42%, #ffd67e 100%);
+  box-shadow: 0 16px 42px rgba(65,220,212,.28), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.arcade-v3-presets button.is-selected {
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 0 24px rgba(102,255,230,.18);
+}
+#arcade-mini-hud .arcade-hud-meter span { box-shadow: 0 0 20px rgba(102,255,230,.32); }
