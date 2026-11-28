@@ -328,7 +328,8 @@
         if(shot&&g._arcadeHasBeenThrown) {
           let s=ringStates.get(el);
           if(!s){s=core.createState();ringStates.set(el,s);}
-          const p=rb.translation(),v=rb.linvel();
+          const visualPos=el.object3D.getWorldPosition(new THREE.Vector3());
+          const p={x:visualPos.x,y:visualPos.y,z:visualPos.z},v=rb.linvel();
           // The torus is rotated 90 degrees in A-Frame. Rapier's body
           // quaternion can omit that baked-in mesh rotation, falsely claiming
           // every flat ring is vertical. Read the VISUAL world quaternion.
@@ -339,8 +340,8 @@
           const realPegs = pegLayout.map(plan => {
             const pegEl = $('peg'+plan.id);
             const pegBody = pegEl?.components?.['rapier-body']?.rigidBody;
-            const position = pegBody ? pegBody.translation() :
-              pegEl ? pegEl.object3D.getWorldPosition(new THREE.Vector3()) : plan;
+            const position = pegEl ? pegEl.object3D.getWorldPosition(new THREE.Vector3()) :
+              pegBody ? pegBody.translation() : plan;
             return {id: plan.id, x: position.x, y: position.y, z: position.z,
               topY: position.y + .25};
           });
