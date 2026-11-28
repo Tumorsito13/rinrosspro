@@ -225,6 +225,11 @@ AFRAME.registerComponent('grabbable', {
     this.prevQuat = new THREE.Quaternion();
 
     this.body = this.el.components['rapier-body'];
+    // V3: guardar el lugar ORIGINAL de este aro (antes de cualquier lanzamiento).
+    this._arcadeHome = this.el.object3D.position.clone();
+    this._arcadeHomeRotation = this.el.object3D.quaternion.clone();
+    this._arcadeRespawnTimer = null;
+    this._arcadeRingToken = 0;
   },
 
   tick: function(t, dt) {
@@ -260,6 +265,8 @@ AFRAME.registerComponent('grabbable', {
 
   grab: function(parent) {
     this.grabbed = true;
+    clearTimeout(this._arcadeRespawnTimer);
+    ++this._arcadeRingToken;
         this._proSpeed = null;
         this._proPrevPosition = null;
     this.released = false;
@@ -280,39 +287,51 @@ AFRAME.registerComponent('grabbable', {
         this._proForward = new THREE.Vector3(0, 0, -1).applyQuaternion(handQuat).normalize();
     AFRAME.scenes[0].components.rapier.world.removeImpulseJoint(this.joint, true);
     this.parent = null;
-    const spawn = this.el.getAttribute('position');
-        const rotation = this.el.getAttribute('rotation');
+    // V3: recarga automática por ranura, con posición inicial persistente.
+        // No se crean cuerpos físicos nuevos: la escena mantiene exactamente 12 aros.
         clearTimeout(this._arcadeRespawnTimer);
-        // Cada aro vuelve a su propia casilla. La velocidad del lanzamiento queda intacta.
-        this._arcadeRespawnTimer = setTimeout(() => {
-            if (this.grabbed || !this.body?.rigidBody) return;
-            const rb = this.body.rigidBody;
-            rb.setLinvel({ x: 0, y: 0, z: 0 }, true);
-            rb.setAngvel({ x: 0, y: 0, z: 0 }, true);
-            rb.setTranslation({ x: spawn.x, y: spawn.y, z: spawn.z }, true);
-            const quat = new THREE.Quaternion().setFromEuler(new THREE.Euler(
-                THREE.MathUtils.degToRad(rotation.x),
-                THREE.MathUtils.degToRad(rotation.y),
-                THREE.MathUtils.degToRad(rotation.z), 'YXZ'));
-            rb.setRotation({ x: quat.x, y: quat.y, z: quat.z, w: quat.w }, true);
-            document.dispatchEvent(new CustomEvent('ring-reset', { detail: { ringId: this.el.id } }));
-        }, 2800);
+        const token = ++this._arcadeRingToken;
+        const ring = this;
+        const recycle = () => {
+          if (token !== ring._arcadeRingToken) return;
+          const rb = ring.body && ring.body.rigidBody;
+          if (!rb || ring.grabbed) {
+            ring._arcadeRespawnTimer = setTimeout(recycle, 220);
+            return;
+          }
+          const home = ring._arcadeHome;
+          const q = ring._arcadeHomeRotation;
+          rb.setLinvel({ x: 0, y: 0, z: 0 }, true);
+          rb.setAngvel({ x: 0, y: 0, z: 0 }, true);
+          rb.setTranslation({ x: home.x, y: home.y, z: home.z }, true);
+          rb.setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }, true);
+          ring.el.object3D.position.copy(home);
+          ring.el.object3D.quaternion.copy(q);
+          ring.released = false;
+          document.dispatchEvent(new CustomEvent('ring-reset', { detail: { ringId: ring.el.id } }));
+        };
+        this._arcadeRespawnTimer = setTimeout(recycle, 1250);
   },
 
   applyVelocity: function () {
-    // La posición del aro NO da una lectura fiable cuando está sujeto a la mano.
-    // Usamos la velocidad muestreada del control y una ayuda frontal moderada.
-    const forward = this._proForward || new THREE.Vector3(0, 0, -1);
-    const handSpeed = this._proSpeed ? this._proSpeed.clone() : new THREE.Vector3();
-    const forwardAssist = window.RING_TOSS_PRO_THROW_ASSIST ?? 3.8;
-    const upwardAssist = window.RING_TOSS_PRO_UP_ASSIST ?? 2.2;
-    const velocity = handSpeed.multiplyScalar(0.65).addScaledVector(forward, forwardAssist);
-    velocity.y = Math.max(velocity.y + upwardAssist, 1.9);
-    velocity.clampLength(0, 9);
-    if (this.body?.rigidBody) {
-        this.body.rigidBody.setLinvel({ x: velocity.x, y: velocity.y, z: velocity.z }, true);
+    // V3: velocidad del control suavizada, sin lanzamiento artificial exagerado.
+    const hand = this._proSpeed ? this._proSpeed.clone() : new THREE.Vector3();
+    if (![hand.x, hand.y, hand.z].every(Number.isFinite)) hand.set(0, 0, 0);
+    hand.clampLength(0, 3.4); // Limita lecturas erráticas del seguimiento VR.
+    const forward = (this._proForward || new THREE.Vector3(0, 0, -1)).clone().normalize();
+    const scale = Math.max(0.55, Math.min(1.3, Number(window.RING_TOSS_PRO_V3_STRENGTH) || 0.78));
+    // Menos empuje por defecto, más dependencia del movimiento real de la mano.
+    const velocity = hand.multiplyScalar(0.87).addScaledVector(forward, 0.90);
+    velocity.y += 0.58;
+    velocity.clampLength(0, 3.9).multiplyScalar(scale);
+    const rb = this.body && this.body.rigidBody;
+    if (rb) {
+      rb.setLinvel({ x: velocity.x, y: velocity.y, z: velocity.z }, true);
+      // Evita que la simulación añada giros extremos al soltar el aro.
+      const spin = rb.angvel();
+      rb.setAngvel({ x: spin.x * 0.4, y: spin.y * 0.4, z: spin.z * 0.4 }, true);
     }
-}
+  }
 });
 
 AFRAME.registerComponent('score-increaser', {
