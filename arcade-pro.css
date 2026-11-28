@@ -1,19 +1,50 @@
-:root { --ink:#f1f7ff; --muted:#a1b4d1; --primary:#41edcc; --violet:#9a74ff; }
-* { box-sizing:border-box; }
-#arcade-overlay { position:fixed; inset:0; z-index:10; display:flex; justify-content:center; align-items:center; padding:24px; font-family:system-ui,'Segoe UI',sans-serif; background:radial-gradient(ellipse at 50% 30%,rgba(40,54,100,.68),rgba(3,8,22,.92) 75%); color:var(--ink); }
-#arcade-overlay.is-hidden { display:none; }
-.arcade-shell { width:min(560px,94vw); padding:clamp(28px,5vw,42px); border-radius:25px; border:1px solid rgba(110,246,226,.35); background:linear-gradient(155deg,rgba(19,30,58,.98),rgba(6,13,32,.96)); box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 45px rgba(49,192,229,.16); text-align:center; }
-.arcade-kicker { text-transform:uppercase; letter-spacing:.32em; font-size:12px; font-weight:800; color:var(--primary); }
-.arcade-shell h1 { margin:10px 0 8px; font-size:clamp(34px,7vw,56px); line-height:1.06; letter-spacing:-.05em; text-shadow:0 0 28px rgba(42,218,244,.35); }
-.arcade-shell h1 em { font-style:normal; color:var(--primary); }
-.arcade-subtitle { margin:16px auto 24px; max-width:430px; line-height:1.6; color:var(--muted); font-size:15px; }
-.arcade-pills { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:20px 0 28px; }
-.arcade-pills span { padding:7px 12px; color:#dcecff; background:rgba(118,151,228,.1); border:1px solid rgba(118,151,228,.27); border-radius:24px; font-size:12px; }
-.arcade-button { width:100%; border:none; border-radius:12px; padding:15px 18px; font:800 16px system-ui,sans-serif; letter-spacing:.06em; color:#061621; background:linear-gradient(90deg,#3de9c6,#7ee7f7); cursor:pointer; transition:transform .14s,filter .14s; }
-.arcade-button:hover { transform:translateY(-2px); filter:brightness(1.05); }
-.arcade-foot { font-size:12px; color:var(--muted); margin:22px 0 0; }
-#arcade-mini-hud { position:fixed; top:18px; left:18px; right:18px; z-index:3; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; pointer-events:none; font:700 14px system-ui,'Segoe UI',sans-serif; color:#ecfcff; }
-#arcade-mini-hud.is-hidden { display:none; }
-#arcade-mini-hud span { padding:8px 13px; border-radius:9px; background:rgba(3,14,31,.83); border:1px solid rgba(70,230,211,.28); }
-#arcade-toast { position:fixed; bottom:84px; left:50%; transform:translateX(-50%); z-index:4; padding:11px 18px; max-width:85vw; border-radius:12px; border:1px solid rgba(70,230,211,.37); background:rgba(3,14,31,.92); color:#efffff; font:700 14px system-ui,sans-serif; text-align:center; opacity:0; transition:opacity .25s; pointer-events:none; }
-#arcade-toast.visible { opacity:1; }
+/* RING TOSS VR PRO V2 — Interfaz arcade. © 2026, personalización educativa. */
+:root { color-scheme: dark; --bg:#06091c; --surface:#101633; --ink:#f7f9ff; --muted:#aeb8d2; --cyan:#6af8e7; --pink:#f579e4; --violet:#9378ff; --gold:#ffd581; }
+*,*::before,*::after { box-sizing:border-box; }
+.is-hidden { display:none !important; }
+#arcade-overlay { position:fixed; inset:0; z-index:15; display:flex; align-items:center; justify-content:center; overflow:auto; padding:24px; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif; background:radial-gradient(circle at 12% 9%,rgba(84,74,202,.45),transparent 34%),radial-gradient(circle at 86% 75%,rgba(12,208,198,.2),transparent 32%),linear-gradient(125deg,rgba(5,8,26,.96),rgba(4,7,22,.97)); }
+#arcade-overlay::before { content:""; pointer-events:none; position:fixed; inset:0; opacity:.35; background-image:linear-gradient(rgba(113,117,204,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(113,117,204,.075) 1px,transparent 1px); background-size:38px 38px; mask-image:linear-gradient(to bottom,transparent,black 20%,black); }
+#arcade-overlay::after {content:"";position:fixed;inset:auto -18% -23%;height:48%;border-radius:50%;filter:blur(90px);pointer-events:none;background:rgba(79,55,200,.13)}
+.arcade-shell { width:min(1110px,100%); position:relative; display:grid; grid-template-columns:1.12fr .88fr; align-items:stretch; min-height:min(650px,95vh); isolation:isolate; border:1px solid rgba(171,165,249,.22); border-radius:29px; overflow:hidden; background:linear-gradient(145deg,rgba(20,24,57,.98),rgba(8,13,35,.98) 68%); box-shadow:0 35px 95px rgba(0,0,0,.58),0 0 90px rgba(122,109,255,.16),inset 0 1px 0 rgba(255,255,255,.08); }
+.arcade-shell::before {content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,transparent,#69ffe3 24%,#a77aff 62%,#f798da 92%,transparent)}
+.arcade-left {padding:clamp(26px,5vw,62px);display:flex; flex-direction:column;align-items:flex-start;justify-content:center;position:relative;z-index:2}
+.arcade-brand {display:flex;align-items:center;gap:10px;color:#e1e7ff;font-size:12px;letter-spacing:.18em;font-weight:850;text-transform:uppercase}
+.arcade-brand-mark {display:inline-grid;place-items:center;width:33px;height:33px;border:1px solid rgba(108,250,234,.48);border-radius:11px;color:#79ffe8;background:rgba(42,214,200,.11);font-size:18px}
+.arcade-kicker {display:inline-block;color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:.24em;font-weight:850;margin-top:36px;margin-bottom:12px}
+.arcade-title {font-size:clamp(53px,7.5vw,102px);line-height:.86;letter-spacing:-.09em;margin:0;font-weight:1000;text-wrap:balance;text-shadow:0 8px 32px rgba(11,13,37,.5)}
+.arcade-title span{display:block}.arcade-title em{font-style:normal;color:transparent;background:linear-gradient(100deg,#6af9e7,#9cbbff 45%,#f487dd);background-clip:text;-webkit-background-clip:text}
+.arcade-title small{font-size:.36em;letter-spacing:.01em;vertical-align:top;color:var(--gold);font-weight:900;margin-left:.14em}
+.arcade-subtitle {max-width:525px;color:#b6c1d9;font-size:clamp(14px,1.6vw,17px);line-height:1.65;margin:24px 0 18px}
+.arcade-pills {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.arcade-pills span {padding:9px 11px;background:rgba(114,125,197,.12);border:1px solid rgba(181,181,244,.16);border-radius:10px;color:#e6eafd;font-size:11px;font-weight:800;letter-spacing:.02em}
+.arcade-button {display:flex;align-items:center;justify-content:space-between;gap:24px;border:0;border-radius:13px;min-width:min(340px,100%);padding:19px 21px;font-size:15px;font-weight:950;letter-spacing:.12em;cursor:pointer;color:#031c25;background:linear-gradient(105deg,#5cf0d8,#8ef4ed);box-shadow:0 12px 40px rgba(63,242,210,.23),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .16s,box-shadow .16s}
+.arcade-button:hover{transform:translateY(-3px);box-shadow:0 17px 45px rgba(63,242,210,.29)}
+.arcade-button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.arcade-button b{font-size:24px;line-height:0}
+.arcade-foot {font-size:11px;line-height:1.75;color:#8392b5;margin:21px 0 0}
+.arcade-right {display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:30px;min-width:0;background:radial-gradient(circle at 44% 35%,rgba(87,78,181,.2),transparent 60%),linear-gradient(153deg,rgba(62,58,151,.15),rgba(2,8,25,.3));border-left:1px solid rgba(151,153,231,.08)}
+.arcade-visual {width:100%;position:relative;height:360px;display:grid;place-items:center}
+.arcade-orbit {position:absolute;inset:12% 8%;border:1px solid rgba(102,246,231,.15);border-radius:50%;transform:rotate(-22deg) scaleY(.78);box-shadow:0 0 70px rgba(88,104,248,.12)}
+.arcade-orbit.orbit-2{inset:0 17%;transform:rotate(27deg) scaleY(.68);border-color:rgba(246,127,212,.23)}
+.arcade-visual::before {content:"";position:absolute;inset:7% 8%;background:radial-gradient(circle,rgba(139,95,241,.33),transparent 65%);filter:blur(24px)}
+.arcade-preview-plate {position:absolute;bottom:56px;width:80%;height:62px;border-radius:20px;background:linear-gradient(95deg,#35345f,#1d2857);transform:skewY(-7deg) rotate(-5deg);box-shadow:0 17px 0 #11172f,0 30px 40px #070b20,inset 0 3px 0 rgba(255,255,255,.1)}
+.arcade-peg {--h:100px;position:absolute;bottom:124px;width:22px;height:var(--h);border-radius:12px 12px 8px 8px;background:linear-gradient(90deg,#2ccbc8,#bcffef 32%,#42beaf 70%,#14666d);box-shadow:0 0 16px rgba(90,255,229,.45),inset 3px 0 2px rgba(255,255,255,.2);transform:rotate(5deg);}
+.arcade-peg:nth-of-type(4){left:25%;--h:91px}.arcade-peg:nth-of-type(5){left:42%;--h:146px;bottom:118px}.arcade-peg:nth-of-type(6){left:60%;--h:114px}.arcade-peg:nth-of-type(7){left:76%;--h:78px;bottom:129px}
+.arcade-ring-art {position:absolute;width:150px;height:72px;border:16px solid #c9a4ff;border-radius:50%;left:36%;top:25%;transform:rotate(-25deg);box-shadow:0 0 18px rgba(205,159,255,.72),inset 0 0 18px rgba(205,159,255,.28),0 16px 30px rgba(13,13,53,.6);z-index:4;background:transparent;}
+.arcade-ring-art::after {content:"";position:absolute;inset:-15px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+.arcade-ring-art.ring-2 {width:117px;height:53px;border-width:12px;left:13%;top:58%;transform:rotate(35deg);border-color:#70ffe1;opacity:.92;filter:blur(.25px)}
+.arcade-ring-art.ring-3 {width:90px;height:44px;border-width:10px;left:73%;top:17%;transform:rotate(-26deg);border-color:#ffd680;opacity:.9}
+.arcade-spark {position:absolute;width:8px;height:8px;border-radius:50%;background:#92ffe9;box-shadow:0 0 17px #92ffe9}.spark-a{top:12%;left:20%}.spark-b{top:59%;right:8%;background:#f58fdb;box-shadow:0 0 18px #f58fdb}.spark-c{top:25%;right:23%;width:5px;height:5px}
+.arcade-progress-note {padding:20px 23px;background:linear-gradient(140deg,rgba(24,36,80,.82),rgba(13,22,52,.92));border:1px solid rgba(139,153,255,.2);border-radius:16px}
+.arcade-note-head {display:flex;justify-content:space-between;gap:15px;color:#cdd6f5;font-weight:850;letter-spacing:.13em;font-size:11px;text-transform:uppercase}
+.arcade-level-track {display:flex;gap:7px;margin:14px 0}.arcade-level-track i{flex:1;height:6px;border-radius:8px;background:#273257}.arcade-level-track i:first-child{background:#69f4de;box-shadow:0 0 10px #57b6c5}
+.arcade-note-footer {display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#9cadd0}
+#arcade-mini-hud { position:fixed;z-index:4;top:22px;left:50%;width:min(1000px,calc(100% - 30px));transform:translateX(-50%);font:700 12px system-ui,'Segoe UI',sans-serif;pointer-events:none;}
+#arcade-mini-hud.is-hidden{display:none}
+.arcade-hud-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(104,243,229,.25);background:linear-gradient(110deg,rgba(7,11,33,.89),rgba(19,23,60,.91));box-shadow:0 12px 40px rgba(0,0,0,.24);border-radius:16px;padding:9px 12px;color:#eff9ff;backdrop-filter:blur(8px)}
+.arcade-hud-logo{font-weight:1000;letter-spacing:.09em;color:#75ffe5;white-space:nowrap}.arcade-hud-level{color:#d9dafa;font-size:12px}.arcade-hud-number{font-size:18px;font-weight:1000;line-height:1.05}.arcade-hud-label{font-size:9px;letter-spacing:.15em;color:#9eafd2;font-weight:850}.arcade-hud-group{display:flex;flex-direction:column;gap:3px;text-align:center;min-width:65px}
+.arcade-hud-meter{height:5px;background:#273454;border-radius:6px;overflow:hidden;margin-top:8px}.arcade-hud-meter span{display:block;height:100%;background:linear-gradient(90deg,#55f1d7,#be9eff);border-radius:6px;transition:width .23s}
+#arcade-toast {position:fixed;z-index:5;left:50%;bottom:72px;transform:translateX(-50%) translateY(16px);max-width:min(520px,90vw);padding:15px 19px;border:1px solid rgba(129,255,228,.35);background:rgba(12,18,44,.94);border-radius:14px;color:#edfaff;box-shadow:0 12px 48px rgba(0,0,0,.42);font:850 13px system-ui,sans-serif;letter-spacing:.02em;text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+#arcade-toast.visible {opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:760px){#arcade-overlay{padding:14px}.arcade-shell{grid-template-columns:1fr;max-width:560px}.arcade-right{display:none}.arcade-left{padding:36px 27px}.arcade-kicker{margin-top:27px}.arcade-title{font-size:clamp(62px,15vw,88px)}.arcade-subtitle{margin:20px 0}.arcade-button{min-width:100%}.arcade-hud-logo{display:none}.arcade-hud-strip{padding:10px 8px;gap:5px}.arcade-hud-group{min-width:44px}.arcade-hud-number{font-size:15px}.arcade-hud-level{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.arcade-button,#arcade-toast,.arcade-hud-meter span{transition:none}}
