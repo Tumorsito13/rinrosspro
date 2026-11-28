@@ -73,7 +73,7 @@
     const secs = Math.max(0, Math.ceil(timeRemaining));
     const progress = Math.min(100, Math.round(hits / current.required * 100));
     if (vrMain) vrMain.setAttribute('value', `RONDA ${level + 1}/3  |  ${current.title}`);
-    if (vrSub) vrSub.setAttribute('value', `${score} PTS  |  ${hits}/${current.required} ACIERTOS  |  ${secs} SEG  |  ${RING_COUNT} AROS`);
+    if (vrSub) vrSub.setAttribute('value', `${score} PTS  |  ${hits}/${current.required} ACIERTOS  |  ${secs} SEG  |  AROS CONTINUOS`);
     if (miniHud) {
       // Los textos de este bloque provienen de constantes del juego, no de entradas externas.
       miniHud.innerHTML = `<div class="arcade-hud-strip">
@@ -82,7 +82,7 @@
         <div class="arcade-hud-group"><span class="arcade-hud-label">PUNTOS</span><strong class="arcade-hud-number">${score}</strong></div>
         <div class="arcade-hud-group"><span class="arcade-hud-label">ACIERTOS</span><strong class="arcade-hud-number">${hits}/${current.required}</strong></div>
         <div class="arcade-hud-group"><span class="arcade-hud-label">TIEMPO</span><strong class="arcade-hud-number">${secs}s</strong></div>
-        <div class="arcade-hud-group"><span class="arcade-hud-label">AROS EN JUEGO</span><strong class="arcade-hud-number">${RING_COUNT}</strong></div>
+        <div class="arcade-hud-group"><span class="arcade-hud-label">AROS</span><strong class="arcade-hud-number">∞</strong></div>
       </div><div class="arcade-hud-meter"><span style="width:${progress}%"></span></div>`;
     }
     lastSecond = secs;
@@ -116,7 +116,7 @@
     }
     miniHud?.classList.add('is-hidden');
     const title = won ? '¡CAMPEÓN <em>VR!</em>' : '¡TIEMPO <em>FUERA!</em>';
-    const description = `Lograste ${score} puntos y tu récord es ${best}. Tienes 12 aros con reposición automática para volver a intentarlo.`;
+    const description = `Lograste ${score} puntos y tu récord es ${best}. Tus aros se recargan continuamente para volver a intentarlo.`;
     if (typeof scene.is === 'function' && scene.is('vr-mode')) {
       if (vrMain) vrMain.setAttribute('value', won ? '¡CAMPEON VR!' : '¡TIEMPO FUERA!');
       if (vrSub) vrSub.setAttribute('value', `${score} PUNTOS | ACERCATE AL BOTON PARA REINICIAR`);
@@ -191,24 +191,18 @@
   }
   scene.addEventListener('loaded', setupScene, { once: true });
   if (scene.hasLoaded) setupScene();
-  function frame(now) {
-    if (state === 'playing') {
-      if (lastFrame) {
-        const elapsed = Math.min((now - lastFrame) / 1000, 0.25);
-        timeRemaining -= elapsed;
-        if (timeRemaining <= 0) {
-          timeRemaining = 0;
-          updateHUD();
-          finish(false);
-        } else if (Math.ceil(timeRemaining) !== lastSecond) updateHUD();
-      }
-      lastFrame = now;
-    } else {
-      lastFrame = 0;
+// V3.2: A-Frame usa el ciclo WebXR al entrar a realidad virtual.
+  // window.requestAnimationFrame puede detenerse al entrar al visor.
+  AFRAME.registerComponent('arcade-v32-clock', {
+    tick: function (time, dt) {
+      if (state !== 'playing') return;
+      const elapsed = Math.min(Math.max(dt, 0) / 1000, 1.5);
+      timeRemaining = Math.max(0, timeRemaining - elapsed);
+      if (Math.ceil(timeRemaining) !== lastSecond) updateHUD();
+      if (timeRemaining <= 0) finish(false);
     }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
+  });
+  scene.setAttribute('arcade-v32-clock', '');
   // Diagnóstico accesible desde la consola sin modificar el estado del juego.
   window.RING_TOSS_V2_INFO = Object.freeze({ version:'2.0', ringCount:RING_COUNT, levelCount:LEVELS.length });
 })();
