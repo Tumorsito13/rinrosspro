@@ -147,6 +147,51 @@
       }
     }
   }
+  // RING_TOSS_PRO_V56_API: puente a la lógica REAL del juego, sin duplicarla.
+  // Menú para cambiar de jugador sin salir del visor VR.
+  function v56ShowMenu() {
+    clearTimeout(nextLevelTimer);
+    nextLevelTimer = 0;
+    state = 'menu';
+    level = 0; hits = 0; score = 0; timeRemaining = LEVELS[0].seconds;
+    lastFrame = 0; lastSecond = -1;
+    paintPegs();
+    setVrAction(false);
+    updateHUD();
+    miniHud?.classList.add('is-hidden');
+    vrHud?.setAttribute('visible', false);
+    setScreen('RING TOSS <em>VR PRO</em>',
+      'Preparado para el siguiente jugador. Selecciona COMENZAR PARTIDA.',
+      'COMENZAR PARTIDA');
+    if (scene.is?.('vr-mode')) hideScreen();
+    document.dispatchEvent(new CustomEvent('ringtoss-v56-menu'));
+  }
+  function v56Pause() {
+    if (state === 'transition') {
+      clearTimeout(nextLevelTimer); nextLevelTimer = 0;
+      state = 'paused-transition'; lastFrame = 0; return true;
+    }
+    if (state !== 'playing') return false;
+    state = 'paused'; lastFrame = 0;
+    return true;
+  }
+  function v56Resume() {
+    if (state === 'paused-transition') {
+      if (level === LEVELS.length - 1) finish(true);
+      else setupLevel(level + 1);
+      return true;
+    }
+    if (state !== 'paused') return false;
+    state = 'playing'; lastFrame = 0;
+    return true;
+  }
+  window.RING_TOSS_PRO_V56_API = Object.freeze({
+    restart: () => start(),
+    showMenu: v56ShowMenu,
+    pause: v56Pause, resume: v56Resume,
+    getState: () => state
+  });
+
   document.addEventListener('arcade-peg-scored', e => scored(Number(e.detail?.peg ?? 0)));
   startButton?.addEventListener('click', start);
   document.addEventListener('keydown', e => {
